@@ -10,15 +10,22 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-br from-ink-bg via-ink-surface to-ink-elevate"></div>
         <Container>
           <div className="relative text-center space-y-8">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-none text-foreground">
-              SAFE
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-none text-foreground">
+              <div>Protecting Children,</div>
+              <div className="bg-gradient-to-r from-green-400 to-green-500 bg-clip-text text-transparent">Building Safer</div>
+              <div className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">Communities</div>
             </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              A world-first case review platform that uses machine learning, natural language processing and child protection expertise to predict children potentially at risk.
+            <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed font-normal">
+              SAFE is Australia's leading child protection organisation, providing evidence-based education, resources, and support to keep children safe from harm.
             </p>
-            <Button asChild className="glow-effect text-lg px-8 py-6 h-auto" data-testid="hero-sign-up">
-              <Link href="/sign-up">Sign Up</Link>
-            </Button>
+            <div className="flex gap-4 justify-center">
+              <Button asChild className="glow-effect text-base px-6 py-3 h-auto font-medium" data-testid="hero-get-help">
+                <Link href="/sign-up">Get Help Now</Link>
+              </Button>
+              <Button asChild variant="outline" className="text-base px-6 py-3 h-auto font-medium" data-testid="hero-learn-more">
+                <Link href="/sign-up">Learn More</Link>
+              </Button>
+            </div>
           </div>
         </Container>
       </section>
@@ -28,7 +35,7 @@ export default function HomePage() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">What is SAFE?</h2>
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">What is SAFE?</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>Brought to you by HubHello, CAPS, and Healthy Australia, with support from Westpac's Safer Children, Safer Communities program.</p>
                 <p>Safe is a world-first case review platform that uses a combination of machine learning, natural language processing and child protection expertise to predict children potentially at risk.</p>
@@ -66,7 +73,7 @@ export default function HomePage() {
               <img src="/safe-cartoon-how-does-safe-work.svg" alt="How SAFE works" className="w-full max-w-md mx-auto"/>
             </div>
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">How does SAFE work?</h2>
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">How does SAFE work?</h2>
               <ol className="space-y-3 text-muted-foreground">
                 <li className="flex items-start space-x-3">
                   <span className="w-6 h-6 bg-primary text-primary-foreground rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">1</span>
@@ -99,7 +106,7 @@ export default function HomePage() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">How does SAFE work?</h2>
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">How does SAFE work?</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>SAFE analyses health and welfare data sets provided by childcare organisations through the Australian Government's prescribed Child Care Management System.</p>
                 <p>This data is unique to SAFE and is based on the mandatory reporting guidelines in each Australian state and territory.</p>
@@ -137,7 +144,7 @@ export default function HomePage() {
         <Container>
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">How secure is SAFE?</h2>
+              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">How secure is SAFE?</h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>All data utilised by SAFE is encrypted and password-protected, with case information only available to authorised child protection personnel with current working with children and police checks. Those authorised to review case information in SAFE are routinely audited.</p>
                 <p>All SAFE data is hosted with Amazon Web Services, one of the most secure data platforms in the world. SAFE is also approved against Services Australia's Secure Cloud Strategy for Integrated Third-Party Software standard and abides by the Australian Government's 13 Australian Privacy Principles.</p>
@@ -155,7 +162,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-accent/10"></div>
         <Container>
           <div className="relative text-center space-y-8">
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">How do I implement SAFE?</h2>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight">How do I implement SAFE?</h2>
             <div className="space-y-4 text-muted-foreground max-w-2xl mx-auto">
               <p>To implement SAFE at your organisation or learn more about its benefits, please contact us.</p>
               <p className="font-semibold text-foreground">Make your organisation child SAFE today!</p>
