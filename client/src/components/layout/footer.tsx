@@ -86,13 +86,13 @@ export function Footer() {
           <div className="border-t border-border mt-12 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <div className="text-sm text-muted-foreground">
-                © 2024 {BRAND.name}. All rights reserved.
+                © 2025 safe.inc a Healthy Australia LTD initiative. All rights reserved.
               </div>
               <nav className="flex space-x-6" role="navigation" aria-label="Legal">
-                <Link href="/privacy" className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-ring rounded" data-testid="footer-privacy">
+                <Link href="/privacy-policy" className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-ring rounded" data-testid="footer-privacy">
                   Privacy Policy
                 </Link>
-                <Link href="/terms" className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-ring rounded" data-testid="footer-terms">
+                <Link href="/terms-of-service" className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-ring rounded" data-testid="footer-terms">
                   Terms of Service
                 </Link>
                 <Link href="/accessibility" className="text-sm text-muted-foreground hover:text-foreground transition-colors focus-ring rounded" data-testid="footer-accessibility">

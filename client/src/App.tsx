@@ -8,6 +8,9 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import HomePage from "@/pages/home";
 import SignUpPage from "@/pages/sign-up";
+import PrivacyPolicyPage from "@/pages/privacy-policy";
+import TermsOfServicePage from "@/pages/terms-of-service";
+import AccessibilityPage from "@/pages/accessibility";
 import NotFound from "@/pages/not-found";
 
 // Skip to main content link
@@ -27,6 +30,9 @@ function Router() {
     <Switch>
       <Route path="/" component={HomePage} />
       <Route path="/sign-up" component={SignUpPage} />
+      <Route path="/privacy-policy" component={PrivacyPolicyPage} />
+      <Route path="/terms-of-service" component={TermsOfServicePage} />
+      <Route path="/accessibility" component={AccessibilityPage} />
       {/* Add more pages here as needed */}
       <Route component={NotFound} />
     </Switch>
