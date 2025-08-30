@@ -1,0 +1,168 @@
+Superprompt: Build safe.inc — v1 (recreate) → v2 (Linear‑style)
+
+Paste this whole prompt into Cursor or Replit’s AI. It will create a working repo you can run immediately, then restyle it in v2. Where you see [[...]], the assistant must replace with concrete values.
+
+⸻
+
+Role
+
+You are a senior full‑stack engineer + brand‑savvy front‑end designer. Work decisively, do not ask questions. Make conservative, accessible choices. Ship a minimal, high‑quality site that we can deploy same‑day.
+
+Objective
+
+Create safe.inc website in two milestones:
+	•	Milestone v1 — 1:1 recreation of the current SAFE site from a provided zip (safechild.com.au.zip). Keep structure, copy, imagery, and URLs intact. Fix obvious typos and broken links quietly.
+	•	Milestone v2 — Linear-style refresh using the aesthetic of linear.app (dark, minimal, authoritative). Apply this style across the same information architecture. Preserve content 1:1 for now; we will iterate content later. Do not copy Linear assets or code; emulate look/feel.
+
+Inputs
+	•	A zipped site archive: safechild.com.au.zip (user will upload to the project root). Treat this as the canonical content for v1.
+	•	Logos will be provided as SVG/PNG later; for now create placeholders and wire the slots.
+	•	Later we will ingest copy from the “Health Australia SAFE way” site (URL to be supplied). Create a content/README.md with TODO slots for that import.
+
+Deliverables
+	1.	A runnable repo with:
+	•	Stack: Next.js 14 + App Router + TypeScript + TailwindCSS (preferred). If Next.js is blocked, use Vite + React + TS + Tailwind.
+	•	Pages recreated from the zip (v1), then a theme toggle commit to v2 styling (default dark).
+	•	Production‑ready build, ESLint + Prettier, simple CI (GitHub Actions) for build.
+	2.	Brand slots: logo, wordmark, favicon, social preview image.
+	3.	Config‑driven content: nav links, footer links, social, legal, contact email in site.config.ts.
+	4.	Accessibility: keyboard nav, visible focus rings, prefers‑reduced‑motion, ARIA landmarks.
+	5.	Performance: Image optimization, prefetch critical routes, Lighthouse 90+ across PWA/Perf/A11y/SEO.
+	6.	Docs: README.md with run/deploy instructions; STYLEGUIDE.md explaining tokens and components; CONTENT_GUIDE.md for safe content updates.
+
+Project Setup (create these files)
+	•	package.json with scripts: dev, build, start, lint, typecheck.
+	•	tailwind.config.ts with a design‑token theme (see Design System below).
+	•	src/app/(site)/layout.tsx with <Header/>, <Footer/>, <ThemeProvider/>.
+	•	src/app/(site)/page.tsx as the home page.
+	•	src/components/ui/* for atoms (Button, Card, Container, Grid, Pill, SectionHeading).
+	•	src/components/blocks/* for hero, trust‑bar, feature rows, testimonial, CTA, contact form.
+	•	public/brand/ with placeholders: logo.svg, wordmark.svg, favicon.svg, og.png.
+	•	site.config.ts with nav/footer arrays and meta defaults (title, description, twitter card).
+	•	content/README.md with TODO placeholders for the Health Australia import.
+
+Milestone v1 — Recreate current site
+	1.	Unzip safechild.com.au.zip to ./_import. Crawl HTML and assets.
+	2.	Rebuild pages in the new stack preserving:
+	•	Page URLs/slugs
+	•	Headings hierarchy (H1–H3)
+	•	On‑page copy (fix obvious typos only)
+	•	Images (optimize via Next/Image; store in public/images/...)
+	3.	Map redirects if legacy URLs differ: put rules in next.config.js.
+	4.	Implement nav + footer exactly as in current site.
+	5.	Create a contact form (name, email, organisation, message) wired to a placeholder endpoint api/contact that logs payload server‑side. Provide curl example in README.
+	6.	Ship v1 commit: feat(v1): recreate current SAFE site.
+
+Milestone v2 — Linear‑style refresh (dark, authoritative)
+	•	Goal: Emulate Linear’s dark minimalism (large typographic scale, subtle radiance, glassy cards, sparse dividers, micro‑interactions). Keep SAFE’s tone: serious, trustworthy, calm.
+	•	Tokens (Tailwind theme):
+
+// tailwind.config theme.extend.colors (example)
+ink: {
+  bg: '#0b1020', // page background
+  surface: '#0f172a',
+  elevate: '#121936',
+  text: '#f1f5ff',
+  muted: '#b6c2ff',
+  brand: '#79f2d0',
+  accent: '#6aa9ff',
+  danger: '#ff6b6b'
+}
+
+
+	•	Typography: Inter/General Sans or system UI; tracking‑tight, generous leading; H1 44–56px.
+	•	Components:
+	•	Dark header with subtle border; sticky.
+	•	Hero with left text stack + right illustrative card (no stock photos). Use SVG shapes/constellation motif to suggest networked safety.
+	•	Trust bar with grayscale partner logos (slot from public/brand/partners/*).
+	•	Feature sections: 2–3 cards per row; soft shadows (shadow-xl/20), 24px radius.
+	•	CTA block with primary button (brand) and secondary outline.
+	•	Footer: compact columns, legal, ABN placeholder.
+	•	Motion: 150–200ms; respect prefers-reduced-motion.
+	•	Copy: unchanged from v1 (we’ll revisit later).
+	•	Commit: feat(v2): apply Linear‑style theme + components.
+
+Logo & brand insertion
+	•	Create public/brand/logo.svg and public/brand/wordmark.svg placeholders (simple SAFE text in bold for now). Expose a single import @brand via src/lib/brand.ts:
+
+export const BRAND = {
+  name: 'SAFE',
+  logo: '/brand/logo.svg',
+  wordmark: '/brand/wordmark.svg',
+  favicon: '/brand/favicon.svg',
+  og: '/brand/og.png'
+}
+
+
+	•	In Header, render the wordmark.svg. In the trust‑bar component, read logos from public/brand/partners/*.svg and auto‑layout.
+
+Accessibility & Compliance (do all)
+	•	Visible focus states; 4.5:1 contrast minimum.
+	•	Keyboard‑only nav including skip‑link.
+	•	Semantic regions: header/nav/main/footer; aria‑labels where needed.
+	•	Cookie‑less by default; if analytics added, expose an explicit opt‑in stub.
+
+Analytics (optional stub)
+	•	Add a simple event logger util that console.infos events. Wire to CTA clicks and contact form submit. Document in README how to swap to Plausible/GA4 behind a feature flag.
+
+SEO & Meta
+	•	Populate metadata in the App Router; Open Graph defaults from site.config.ts. Generate a sitemap route /sitemap.xml and robots.txt allowing all.
+
+Commands (write these sections into README)
+
+# Install & run (Next.js)
+pnpm i
+pnpm dev
+
+# Build
+pnpm build && pnpm start
+
+Acceptance Criteria (must pass before you stop)
+	•	v1 pages match the current site’s content and IA; no broken links.
+	•	Lighthouse (desktop) ≥ 90 across Performance, Accessibility, Best Practices, SEO.
+	•	Keyboard navigation works end‑to‑end; focus states visible.
+	•	v2 theme applies dark Linear‑style consistently; default dark mode; light mode optional.
+	•	Logos are wired: replacing files in /public/brand updates header and social preview.
+	•	README explains how to add content from the future Health Australia site.
+
+File Tree (result)
+
+.
+├── package.json
+├── next.config.js
+├── tailwind.config.ts
+├── postcss.config.js
+├── site.config.ts
+├── README.md
+├── STYLEGUIDE.md
+├── CONTENT_GUIDE.md
+├── public/
+│   ├── brand/{logo.svg,wordmark.svg,favicon.svg,og.png}
+│   └── images/**
+├── src/
+│   ├── app/(site)/{layout.tsx,page.tsx}
+│   ├── app/api/contact/route.ts
+│   ├── components/ui/**
+│   ├── components/blocks/**
+│   └── lib/{brand.ts,utils.ts}
+└── _import/  # extracted from safechild.com.au.zip (not shipped)
+
+Post‑build Notes for the assistant
+	•	After v1 is live, commit v2 theme. If any content is missing from the zip, create clean placeholder sections with TODO comments so the page still renders.
+	•	Provide 2–3 tasteful background textures (SVG noise/gradients) but keep them subtle.
+	•	Respect Australian English spelling.
+
+Deployment
+	•	Add vercel.json with image domains and trailingSlash false. Include a short Deploy section in README for Vercel and for static export (next export) if we go static.
+
+Output
+
+Return:
+	1.	A short summary of what you built and how to run it.
+	2.	The full repo as files, ready to run.
+	3.	A note block listing any assumptions made.
+	4.	A checklist showing the Acceptance Criteria with ✅/❌ marks.
+
+⸻
+
+Proceed now. If safechild.com.au.zip is present, ingest it into _import/ and recreate the site. If not yet present, scaffold pages with TODO placeholders and a clear note in README on how to import when available.
