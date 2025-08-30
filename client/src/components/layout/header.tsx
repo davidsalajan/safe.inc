@@ -18,27 +18,14 @@ export function Header() {
           {/* Logo/Wordmark */}
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2 focus-ring rounded-md" data-testid="logo-link">
-              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center font-bold text-primary-foreground">
-                S
-              </div>
-              <span className="text-xl font-bold tracking-tight">{BRAND.name}</span>
+              <img src="/safe-logo.png" alt="SAFE Logo" className="h-8"/>
             </Link>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main navigation">
-            {SITE_CONFIG.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-muted-foreground hover:text-foreground transition-colors focus-ring rounded-md px-2 py-1"
-                data-testid={`nav-${item.label.toLowerCase()}`}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Button asChild className="glow-effect" data-testid="cta-get-help">
-              <Link href="#contact">Get Help</Link>
+            <Button asChild className="glow-effect" data-testid="cta-sign-up">
+              <Link href="/sign-up">Sign Up</Link>
             </Button>
           </nav>
 

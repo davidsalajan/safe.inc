@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html>
+
+<head lang="en">
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="57x57" href="css/images/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="css/images/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="css/images/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="css/images/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="css/images/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="css/images/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="css/images/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="css/images/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="css/images/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="css/images/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="css/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="css/images/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="css/images/favicon-16x16.png">
+    <link rel="manifest" href="css/images/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <!-- <script type="text/javascript" src="js/jquery.validate.js"></script> -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"
+        integrity="sha512-37T7leoNS06R80c8Ulq7cdCDU5MNQBwlYoy1TX/WUsLFC2eYNqtKlV0QjH7r8JpG/S0GUMZwebnVFLPd6SU5yg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/additional-methods.min.js"
+        integrity="sha512-XZEy8UQ9rngkxQVugAdOuBRDmJ5N4vCuNXCh8KlniZgDKTvf7zl75QBtaVG1lEhMFe2a2DuA22nZYY+qsI2/xA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script type="text/javascript" src="js/jquery.formatDateTime.min.js"></script>
+
+    <script type="text/javascript" src="js/scripts.js"></script>
+    <script type="text/javascript" src="js/scripts-hh.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <meta name="description"
+        content="Enabling healthier Australian lives via technological innovation, smarter policies and programs, knowledge sharing and activism.">
+    <meta property="og:type" content="website">
+    <title>SAFE</title>
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <header id="header">
+            <div class="container navigation-contain">
+                <a href="index.html" class="header__logo-link">
+                    <img src="css/images/safe-logo.png" />
+                </a>
+                <nav class="header__navigation">
+                    <div class="">
+                        <ul class="nav-items">
+                            <li class="mr-0"><a href="index.html" class="link-btn outline">Back to Home</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section class="safe-registration">
+                <div class="container">
+                    <div class="sec-content sign-up-box">
+                        <div class="sign-up-form">
+                            <h1 class="mb-3"> Welcome to the SAFE sign up form </h1>
+                            <p class="form-info">SAFE is a paid program* with a nominal fee to support the future growth and to support its
+                                users. Pricing for single service providers (Centre Based Day Care, Registered Care, Outside School Hours Care) is
+                                $1 per child/per year based on the approved number of children listed within the services Service Approval form. The
+                                minimum cost is $20 for those services that are approved for under 20 children or those services that are not yet
+                                approved but planning on doing so soon. FDC Educators are charged a flat rate of $20 per annum for full use of the
+                                program and there is no need for them to upload a service approval form. All costs quoted exclude GST.
+                                <br>
+                                <br>
+                                * All services and Family Day Care Educators currently accessing either HubWorks! or Educate via the HubHello
+                                platform get free access to SAFE.
+                            </p>
+                            <div class="error-base"></div>
+
+                            <form id="safe_registration">
+                                <div class="sign-up-form-container clearfix">
+                                    <div class="sign-up-form-left left">
+                                        <div class="form-item radio-block">
+                                            <div class="form-title">
+                                                Which best describes you?
+                                            </div>
+                                    
+                                            <div class="radio-item">
+                                                <input type="radio" name="user_type" class="usertype" id="radioUserType1" value="Service">
+                                                <label for="radioUserType1">A single Service</label>
+                                            </div>
+                                            <div class="radio-item">
+                                                <input type="radio" name="user_type" class="usertype" id="radioUserType2" value="Enterprise">
+                                                <label for="radioUserType2">An Enterprise</label>
+                                                <div class="radio2Label2">(Enterprises run multiple services)</div>
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="software-info user-form" style="display:none;">
+                                            <div class="form-item mb-4">
+                                                <select name="intended_service_type" id="intendedServiceType" />
+                                                <option value="">Service Type</option>
+                                                <option value="CDC">Centre-based Day Care</option>
+                                                <option value="OSHC">Outside School Hours Care</option>
+                                                <option value="FDC Service">Family Day Care (Services)</option>
+                                                <option value="FDC Educator">Family Day Care (Educator)</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-item radio-block mb-3">
+                                                <div class="mb-1">
+                                                    Are you using a childcare management software currently?
+                                                </div>
+                                                <div class="radio-item">
+                                                    <input type="radio" name="software_type" class="software_type" id="softwareYes" value="true">
+                                                    <label for="softwareYes">Yes</label>
+                                                </div>
+                                                <div class="radio-item">
+                                                    <input type="radio" name="software_type" class="software_type" id="softwareNo" value="false">
+                                                    <label for="softwareNo">No</label>
+                                                </div>
+                                            </div>
+                                            <div class="form-item software-box input-block mb-3" style="display:none;">
+                                                Which software are you using?
+                                                <select id="softwareType" name="software_type_used">
+                                                    <option></option>
+                                                    <option value="ACMS">ACMS</option>
+                                                    <option value="Austral CCMS">Austral CCMS</option>
+                                                    <option value="BASYS">BASYS</option>
+                                                    <option value="Brainchild">Brainchild</option>
+                                                    <option value="Child Care Central">Child Care Central</option>
+                                                    <option value="Child Care Management System">Child Care Management System
+                                                    </option>
+                                                    <option value="ChildCareplus">ChildCareplus</option>
+                                                    <option value="City Manager">City Manager</option>
+                                                    <option value="Fully Booked">Fully Booked</option>
+                                                    <option value="Harmony">Harmony</option>
+                                                    <option value="Heartbeat4Kidz">Heartbeat4Kidz</option>
+                                                    <option value="HubHello">HubHello</option>
+                                                    <option value="HubWorks!">HubWorks!</option>
+                                                    <option value="Keikio">Keikio</option>
+                                                    <option value="Kids Wizz">Kids Wizz</option>
+                                                    <option value="KidsXap">KidsXap</option>
+                                                    <option value="Kidsoft">Kidsoft</option>
+                                                    <option value="KindCare">KindCare</option>
+                                                    <option value="Kindy Manager">Kindy Manager</option>
+                                                    <option value="Kindyworks">Kindyworks</option>
+                                                    <option value="Kiosk Identification System">Kiosk Identification System
+                                                    </option>
+                                                    <option value="OneCustomer">OneCustomer</option>
+                                                    <option value="QikKids">QikKids</option>
+                                                    <option value="SmartFees">SmartFees</option>
+                                                    <option value="Spike">Spike</option>
+                                                    <option value="starCare">starCare</option>
+                                                    <option value="TheCareApp">TheCareApp</option>
+                                                    <option value="Xplor">Xplor</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-item" id="otherSoft" style="display:none">
+                                                <input type="text" placeholder="Other software" name="other_software" />
+                                            </div>
+                                            <div class="hh-login" style="display:none;">
+                                                <p class="greenText center">
+                                                    Please login to HubHello and access SAFE from your 'My Programs'
+                                                    drop down list
+                                                </p>
+                                                <div class="form-item">
+                                                    <input type="text" placeholder="Login" name="user_session[login]" id="feedau_login" />
+                                                </div>
+                                                <div class="form-item">
+                                                    <input type="password" placeholder="Password" name="user_session[password]" id="feedau_password" />
+                                                </div>
+                                                <input class="signup-submit" type="button" value="Login to HubHello" id="hubhello_button" />
+                                            </div>
+                                    
+                                            <div class="form-item input-block">
+                                                How did you hear about SAFE?
+                                                <select id="sourceInfo" name="source_info">
+                                                    <option value="">Select Method</option>
+                                                    <option value="Social media">Social media</option>
+                                                    <option value="Industry">Industry</option>
+                                                    <option value="Email marketing">Email marketing</option>
+                                                    <option value="Word of mouth">Word of mouth</option>
+                                                    <option value="Other">Other</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-item" id="otherSource" name="other_source_info" style="display:none">
+                                                <input type="text" placeholder="" name="other_source_info" id="other_source_info_text" maxlength="255">
+                                            </div>
+                                        </div>
+                                    
+                                        <div class="service-single-form user-form" style="display:none;">
+                                            <div class="serviceDetails">
+                                                <div class="field-set">
+                                                    <div class="subheading">Service Details</div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Service Name" name="service_name" id="serviceName" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="What FDC Service do you belong to?" name="intended_fdc_service"
+                                                            id="intendedFdcService" style="display:none;" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Address" name="address" id="address" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" class="width4" placeholder="Suburb" name="suburb" id="suburb" />
+                                                        <select class="width2" id="state" name="state">
+                                                            <option value>State</option>
+                                                            <option value="ACT">ACT</option>
+                                                            <option value="NSW">NSW</option>
+                                                            <option value="NT">NT</option>
+                                                            <option value="QLD">QLD</option>
+                                                            <option value="SA">SA</option>
+                                                            <option value="TAS">TAS</option>
+                                                            <option value="WA">WA</option>
+                                                            <option value="VIC">VIC</option>
+                                                        </select>
+                                                        <input type="text" class="width2" placeholder="Postcode" name="postcode" id="postcode" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Phone" name="service_phone" id="service-phone" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Email" name="service_email" id="service-email" />
+                                                    </div>
+                                                </div>
+                                                <div class="field-set">
+                                                    <div class="subheading">Your Details</div>
+                                                    <div class="form-item">
+                                                        <input class="width3" type="text" placeholder="First Name" name="fname" id="fName" />
+                                                        <input class="width3" type="text" placeholder="Last Name" name="lname" id="lName" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Phone" name="director_phone" id="director-phone" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <input type="text" placeholder="Email" name="director_email" id="director-email" />
+                                                    </div>
+                                                    <div class="form-item">
+                                                        <select class="" id="positionType" name="position_type">
+                                                            <option value="">Position Type</option>
+                                                            <option value="Accountant">Accountant</option>
+                                                            <option value="Administration">Administration</option>
+                                                            <option value="Assistant Program Manager">Assistant Program Manager
+                                                            </option>
+                                                            <option value="Bursar">Bursar</option>
+                                                            <option value="Chairperson">Chairperson</option>
+                                                            <option value="Chief Executive Officer">Chief Executive Officer
+                                                            </option>
+                                                            <option value="Community Worker">Community Worker</option>
+                                                            <option value="Consultant">Consultant</option>
+                                                            <option value="Coordinator">Coordinator</option>
+                                                            <option value="Cook">Cook</option>
+                                                            <option value="Development Officer">Development Officer</option>
+                                                            <option value="Director">Director</option>
+                                                            <option value="Executive Officer">Executive Officer</option>
+                                                            <option value="General Manager">General Manager</option>
+                                                            <option value="Librarian">Librarian</option>
+                                                            <option value="Manager">Manager</option>
+                                                            <option value="Not Specified">Not Specified</option>
+                                                            <option value="Operator">Operator</option>
+                                                            <option value="President">President</option>
+                                                            <option value="Principal">Principal</option>
+                                                            <option value="Program Leader">Program Leader</option>
+                                                            <option value="Program Manager">Program Manager</option>
+                                                            <option value="Project Officer">Project Officer</option>
+                                                            <option value="Secretary">Secretary</option>
+                                                            <option value="Team Leader">Team Leader</option>
+                                                            <option value="Treasurer">Treasurer</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <p class="message-block alert-block" style="display:none">You can only create 1
+                                                service per day</p>
+                                    
+                                            <input class="signup-submit" type="button" value="Submit" id="safe_registration_button" />
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="sign-up-form-right right">
+                                        <div class="checkout-box">
+                                            <div class="form-item no_approved_children">
+                                                <div class="form-title">Number of approved children for your service:</div>
+                                                <div class="form-item">
+                                                    <input class="aprrovedChildren" type="text" name="number_of_approved_children" value="20"
+                                                        oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');"
+                                                        maxlength="3" />
+                                                </div>
+                                    
+                                                <div class="form-item uploadbox mandatory alert-type-text alert-showx">
+                                                    <div class="radio2Label2 ml-0 mt-3">
+                                                        Please upload a copy of your service approval form.
+                                                    </div>
+                                    
+                                                    <div class="attachment-wrapper">
+                                                        <div class="">
+                                                            <div class="attachment-file-fld">
+                                                                <input type="text" placeholder="Upload supporting document" class="btn-attach"
+                                                                    readonly="true">
+                                                                <input class="upload-input" name="service_approval_form" type="file" style="display:block"
+                                                                    accept="application/pdf,image/*">
+                                                                <div class="alert-box">
+                                                                    <div class="info2-icn info-general">
+                                                                        <div class="upload-tooltip citizen-tooltip info-general-tooltip"></div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="files-view data-hidden">
+                                                            <div>
+                                                                <div class="files">
+                                                                    <div class="attachment-info">
+                                                                        <div class="attachment-file pointerYes image">
+                                                                            <p class="filename"></p>
+                                                                            <p class="dt attachment-date"></p>
+                                                                            <div class="trash-icn"></div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    
+                                            <div class="form-item totalAmount">
+                                                <br />
+                                                <div class="totalAmt right">
+                                                    $<span class="TotalAmtPayable">22.00</span>
+                                                </div>
+                                                <div class="">Total amount payable (including GST):</div>
+                                                <br />
+                                            </div>
+                                    
+                                            <div class="CCFields-Box">
+                                    
+                                                <div class="heading">Credit/Debit Card Information:</div>
+                                                <div class="form-item cc-name-box mandatory alert-type-text">
+                                                    <input placeholder="Name on Card" class="ccName" type="text" name="credit_card_name" maxlength="26" />
+                                                    <div class="alert-box">
+                                                        <div class="info2-icn info-general">
+                                                            <div class="citizen-tooltip info-general-tooltip">Name on Card can't be blank</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                    
+                                                <div class="form-item cc-num-box alert-type-text creditCardNum mandatory ">
+                                                    <input name="credit_card_number" autocomplete="cc-number" type="text" class="ccNumberEntry" value=""
+                                                        data-mandatory-alert="" data-notSupported-alert="Credit Card number is not supported"
+                                                        data-invalid-alert="Credit Card number is invalid" placeholder="Card Number"
+                                                        placeholderx="0000 0000 0000 0000" />
+                                                    <div class="card-logos-box">
+                                                        <img class="visaLogo" src="css/images/cclogo-visa.png" alt="" />
+                                                        <img class="mastercardLogo" src="css/images/cclogo-mastercard.png" alt="" />
+                                                        <img class="amexLogo" src="css/images/cclogo-amex.png" alt="" />
+                                                    </div>
+                                                    <div class="alert-box">
+                                                        <div class="info2-icn info-general">
+                                                            <div class="citizen-tooltip info-general-tooltip">Credit Card number is invalid</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                    
+                                                <div class="form-item mandatory cc-expiry-box alert-type-text">
+                                                    <input placeholder="Expiry MM/YY" class="ccExpiryEntry" type="text" name="credit_card_expiry"
+                                                        data-mandatory-alert="Expiry date can't be blank" data-invalid-alert="Expiry Date is invalid" />
+                                                    <div class="alert-box">
+                                                        <div class="info2-icn info-general">
+                                                            <div class="citizen-tooltip info-general-tooltip">Expiry date is invalid</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                    
+                                            </div><!-- end CCFields-Box -->
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </form>
+
+
+                            <div id="enterprise_registration">
+                                <div class="enterprise-form user-form" style="display:none;">
+                                    <p class="message-block">Only single service signups are open at this stage. <br> Enterprise signups will begin
+                                        soon.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content container">
+                <div class="row no-gutters">
+                    <div class="column-md-6 column-12 px-0">
+                        <p class="footer-heading mt-2">Contact Us</p>
+                        <ul class="footer-contact">
+                            <li>
+                                <span class="icn-ftr icn-location"></span>
+                                <p>PO Box 20184 World Square NSW 2002</p>
+                            </li>
+                            <li>
+                                <span class="icn-ftr icn-email"></span>
+                                <a href="mailto:hello@safechild.com.au">hello@safechild.com.au</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="column-md-6 column-12 mt-md-0 mt-5 pl-md-5 px-0">
+                        <p class="footer-heading mt-2">Stay Connected</p>
+                        <p>Stay up-to-date on the latest news, and find out ways you can make a difference.</p>
+                        <div class="subscribe-container">
+                            <div class="join-btn right">
+                                <form id="e_news_form">
+                                    <input type="text" class="subscribe-input" placeholder="Your email address"
+                                        name="email" id="email" />
+                                    <input type="button" class="subscribe-btn" value="Subscribe" id="e_news_button" />
+                                </form>
+                                <p id="error_email_signup"></p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <a href="sign-up-new.html#"
+                    onclick="window.open('privacy-policy.html', 'Privacy Policy', 'toolbar=yes,resizable=yes,scrollbars=yes,height=600,width=850');">Privacy
+                    Policy</a> | &copy; Copyright
+                <script>document.write(new Date().getFullYear())</script> SAFE
+            </div>
+        </footer>
+    </div>
+
+    <div id="popup" style="display:none;">
+        <div class="overlay"></div>
+        <div class="popup">
+            <div class="popup__header">
+                <img src="css/images/safe-logo.png" />
+            </div>
+            <div class="popup__content">
+                <p>Thank you! You're now signed up for our e-news!</p>
+                <input type="button" class="btn" value="OK" id="ok_popup" />
+            </div>
+        </div>
+    </div>
+
+    <div id="popup-signup-thankyou" style="display:none;">
+        <div class="overlay"></div>
+        <div class="popup">
+            <div class="popup__header">
+                <img src="css/images/safe-logo.png" />
+            </div>
+            <div class="popup__content">
+                <p>Thank you for supporting SAFE program. Your login details will be emailed to your shortly.</p>
+                <input type="button" class="btn btn-blue" value="OK" id="ok_popup_signup"
+                    onclick="location.href = 'index.html'" />
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

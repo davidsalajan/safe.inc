@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import HomePage from "@/pages/home";
+import SignUpPage from "@/pages/sign-up";
 import NotFound from "@/pages/not-found";
 
 // Skip to main content link
@@ -25,6 +26,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
+      <Route path="/sign-up" component={SignUpPage} />
       {/* Add more pages here as needed */}
       <Route component={NotFound} />
     </Switch>
