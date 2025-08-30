@@ -1,39 +1,4 @@
-/* Poppins font - from original SAFE site */
-@font-face {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-  src: url("/font/poppins/Poppins-Light.woff2") format("woff2"), url("/font/poppins/Poppins-Light.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/font/poppins/Poppins-Regular.woff2") format("woff2"), url("/font/poppins/Poppins-Regular.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/font/poppins/Poppins-Medium.woff2") format("woff2"), url("/font/poppins/Poppins-Medium.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/font/poppins/Poppins-Semibold.woff2") format("woff2"), url("/font/poppins/Poppins-SemiBold.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/font/poppins/Poppins-Bold.woff2") format("woff2"), url("/font/poppins/Poppins-Bold.ttf") format("truetype");
-}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
