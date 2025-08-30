@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Ink theme colors */
+  --ink-bg: hsl(225, 60%, 6%);
+  --ink-surface: hsl(222, 84%, 9%);
+  --ink-elevate: hsl(222, 47%, 14%);
+  --ink-text: hsl(223, 84%, 96%);
+  --ink-muted: hsl(235, 58%, 76%);
+  --ink-brand: hsl(158, 74%, 72%);
+  --ink-accent: hsl(216, 75%, 70%);
+  --ink-danger: hsl(0, 75%, 70%);
+  
+  /* Semantic tokens */
+  --background: var(--ink-bg);
+  --foreground: var(--ink-text);
+  --card: var(--ink-surface);
+  --card-foreground: var(--ink-text);
+  --popover: var(--ink-surface);
+  --popover-foreground: var(--ink-text);
+  --primary: var(--ink-brand);
+  --primary-foreground: var(--ink-bg);
+  --secondary: var(--ink-elevate);
+  --secondary-foreground: var(--ink-text);
+  --muted: var(--ink-elevate);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--ink-accent);
+  --accent-foreground: var(--ink-bg);
+  --destructive: var(--ink-danger);
+  --destructive-foreground: var(--ink-text);
+  --border: var(--ink-elevate);
+  --input: var(--ink-surface);
+  --ring: var(--ink-brand);
+  --radius: 1.5rem;
+  
+  /* Shadows */
+  --shadow-glass: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+.dark {
+  /* Already defined above, keeping for consistency */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tight font-bold;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-glass);
+  }
+  
+  .glow-effect {
+    @apply relative overflow-hidden;
+  }
+  
+  .glow-effect::before {
+    content: '';
+    @apply absolute top-0 -left-full w-full h-full;
+    background: linear-gradient(90deg, transparent, rgba(121, 242, 208, 0.1), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .glow-effect:hover::before {
+    @apply left-full;
+  }
+  
+  .focus-ring:focus {
+    outline: 2px solid var(--ink-brand);
+    outline-offset: 2px;
+  }
+  
+  .constellation-bg {
+    background-image: radial-gradient(circle at 25% 25%, rgba(121, 242, 208, 0.1) 0%, transparent 25%),
+                      radial-gradient(circle at 75% 75%, rgba(106, 169, 255, 0.1) 0%, transparent 25%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(30px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(121, 242, 208, 0.2); }
+  to { box-shadow: 0 0 30px rgba(121, 242, 208, 0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ensure keyboard navigation is visible */
+body.keyboard-navigation *:focus {
+  @apply focus-ring;
+}
