@@ -18,7 +18,10 @@ export function Header() {
           {/* Logo/Wordmark */}
           <div className="flex items-center space-x-4">
             <Link href="/" className="flex items-center space-x-2 focus-ring rounded-md" data-testid="logo-link">
-              <img src="/safe-logo.png" alt="SAFE Logo" className="h-8"/>
+              <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center font-bold text-primary-foreground">
+                S
+              </div>
+              <span className="text-xl font-bold tracking-tight">SAFE</span>
             </Link>
           </div>
 
