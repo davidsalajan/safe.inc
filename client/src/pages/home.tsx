@@ -10,9 +10,9 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-gradient-to-br from-ink-bg via-ink-surface to-ink-elevate"></div>
         <Container>
           <div className="relative text-center space-y-8">
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-medium tracking-tight leading-none text-foreground">
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-tight text-foreground">
               <div>Protecting Children,</div>
-              <div className="bg-gradient-to-r from-green-400 to-green-500 bg-clip-text text-transparent">Building Safer</div>
+              <div className="bg-gradient-to-r from-teal-400 to-green-400 bg-clip-text text-transparent">Building Safer</div>
               <div className="bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">Communities</div>
             </h1>
             <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed font-normal">
